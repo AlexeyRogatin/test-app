@@ -2,7 +2,17 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Before the first start of the server you should migrate the DB:
+
+```bash
+npx prisma generate
+
+npx prisma push
+```
+
+This will create the needed structure in your db and generate typescript declarations for entities.
+
+Run the development server:
 
 ```bash
 npm run dev
