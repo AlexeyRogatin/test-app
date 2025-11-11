@@ -1,0 +1,1304 @@
+PROJECT STRUCTURE ANALYSIS
+=================================
+Date: 11.11.2025, 12:36:04
+Root: G:\zadaniya RADIK\MAGA\test-app-main
+Ignored directories: node_modules, .git, dist, build, coverage
+Analyzed extensions: .js, .ts, .jsx, .tsx, .html, .css, .json
+=================================
+
+PROJECT TREE STRUCTURE:
+=================================
+├── .env
+├── .gitignore
+├── analyze.js
+├── code_analysis_report.txt
+├── eslint.config.mjs
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── prisma.config.ts
+├── README.md
+├── tsconfig.json
+├── .idea/
+  ├── .gitignore
+  ├── misc.xml
+  ├── modules.xml
+  ├── test-app.iml
+  └── inspectionProfiles/
+    └── profiles_settings.xml
+├── .next/
+  └── dev/
+    ├── cache/
+      └── .rscinfo
+    └── logs/
+      └── next-development.log
+├── app/
+  ├── (pages)/
+    ├── (authorization)/
+      ├── login/
+        └── page.tsx
+      └── register/
+        └── page.tsx
+    ├── (navigation)/
+      ├── (auth)/
+        ├── layout.tsx
+        └── tests/
+          ├── create/
+          ├── page.tsx
+          ├── TestForm.tsx
+          ├── TestsPage.tsx
+          └── [slug]/
+      ├── DashboardNav.tsx
+      ├── layout.tsx
+      └── page.tsx
+    ├── attempt/
+      └── [slug]/
+        ├── page.tsx
+        ├── TestAttemptClient.tsx
+        └── results/
+          └── page.tsx
+    ├── globals.css
+    ├── layout.tsx
+    └── test/
+      └── page.tsx
+  ├── api/
+    ├── attempts/
+      ├── route.ts
+      └── [attemptId]/
+        └── answers/
+          └── route.ts
+    ├── auth/
+      ├── authOptions.ts
+      ├── register/
+        └── route.ts
+      └── [...nextauth]/
+        └── route.ts
+    ├── tests/
+      ├── route.ts
+      ├── slug/
+        └── [slug]/
+          └── route.ts
+      └── [id]/
+        ├── publish/
+          └── route.ts
+        ├── results/
+          └── route.ts
+        └── route.ts
+    └── user/
+      └── profile/
+        └── route.ts
+  └── favicon.ico
+├── lib/
+  ├── attemptService.ts
+  ├── prisma.ts
+  ├── testService.ts
+  └── userService.ts
+├── prisma/
+  ├── dev.db
+  └── schema.prisma
+├── providers/
+  └── SessionProvider.tsx
+├── public/
+  ├── file.svg
+  ├── globe.svg
+  ├── next.svg
+  ├── vercel.svg
+  └── window.svg
+├── tests/
+  └── logic.test.js
+└── types/
+  └── next-auth.d.ts
+
+ALL FILES:
+=================================
+- .env ()
+- .gitignore ()
+- .idea\.gitignore ()
+- .idea\inspectionProfiles\profiles_settings.xml (.xml)
+- .idea\misc.xml (.xml)
+- .idea\modules.xml (.xml)
+- .idea\test-app.iml (.iml)
+- .next\dev\cache\.rscinfo ()
+- .next\dev\logs\next-development.log (.log)
+- analyze.js (.js)
+- app\(pages)\(authorization)\login\page.tsx (.tsx)
+- app\(pages)\(authorization)\register\page.tsx (.tsx)
+- app\(pages)\(navigation)\(auth)\layout.tsx (.tsx)
+- app\(pages)\(navigation)\(auth)\tests\page.tsx (.tsx)
+- app\(pages)\(navigation)\(auth)\tests\TestForm.tsx (.tsx)
+- app\(pages)\(navigation)\(auth)\tests\TestsPage.tsx (.tsx)
+- app\(pages)\(navigation)\DashboardNav.tsx (.tsx)
+- app\(pages)\(navigation)\layout.tsx (.tsx)
+- app\(pages)\(navigation)\page.tsx (.tsx)
+- app\(pages)\attempt\[slug]\page.tsx (.tsx)
+- app\(pages)\attempt\[slug]\results\page.tsx (.tsx)
+- app\(pages)\attempt\[slug]\TestAttemptClient.tsx (.tsx)
+- app\(pages)\globals.css (.css)
+- app\(pages)\layout.tsx (.tsx)
+- app\(pages)\test\page.tsx (.tsx)
+- app\api\attempts\route.ts (.ts)
+- app\api\attempts\[attemptId]\answers\route.ts (.ts)
+- app\api\auth\authOptions.ts (.ts)
+- app\api\auth\register\route.ts (.ts)
+- app\api\auth\[...nextauth]\route.ts (.ts)
+- app\api\tests\route.ts (.ts)
+- app\api\tests\slug\[slug]\route.ts (.ts)
+- app\api\tests\[id]\publish\route.ts (.ts)
+- app\api\tests\[id]\results\route.ts (.ts)
+- app\api\tests\[id]\route.ts (.ts)
+- app\api\user\profile\route.ts (.ts)
+- app\favicon.ico (.ico)
+- code_analysis_report.txt (.txt)
+- eslint.config.mjs (.mjs)
+- lib\attemptService.ts (.ts)
+- lib\prisma.ts (.ts)
+- lib\testService.ts (.ts)
+- lib\userService.ts (.ts)
+- next.config.ts (.ts)
+- package-lock.json (.json)
+- package.json (.json)
+- postcss.config.mjs (.mjs)
+- prisma\dev.db (.db)
+- prisma\schema.prisma (.prisma)
+- prisma.config.ts (.ts)
+- providers\SessionProvider.tsx (.tsx)
+- public\file.svg (.svg)
+- public\globe.svg (.svg)
+- public\next.svg (.svg)
+- public\vercel.svg (.svg)
+- public\window.svg (.svg)
+- README.md (.md)
+- tests\logic.test.js (.js)
+- tsconfig.json (.json)
+- types\next-auth.d.ts (.ts)
+
+DETAILED CODE ANALYSIS:
+=================================
+
+DIRECTORY: .
+FILE: analyze.js
+----------------------------------------
+IMPORTS:
+  - type
+        const typeImportRegex = /import\s+type\s+(?:\{([^}]+)\}|([^ from ''
+
+CLASSES:
+  - CodeAnalyzer
+
+FUNCTIONS/METHODS:
+  - analyze()
+  - shouldIgnoreDirectory()
+  - buildFileTree()
+  - processDirectory()
+  - analyzeFile()
+  - extractImports()
+  - extractClasses()
+  - extractFunctions()
+  - removeCommentsAndStrings()
+  - isReservedWord()
+  - extractMethods()
+  - extractConstants()
+  - extractExports()
+  - extractInterfaces()
+  - extractTypes()
+  - generateTreeString()
+  - generateReport()
+  - forEach()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: app\(pages)\(authorization)\login
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - useState from 'react'
+  - useEffect from 'react'
+  - Link from 'next/link'
+  - signIn from 'next-auth/react'
+  - useRouter from 'next/navigation'
+  - useSearchParams from 'next/navigation'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - LoginPage()
+  - handleChange()
+  - handleSubmit()
+  - LoginPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - LoginPage
+========================================
+
+DIRECTORY: app\(pages)\(authorization)\register
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - useState from 'react'
+  - Link from 'next/link'
+  - useRouter from 'next/navigation'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - RegisterPage()
+  - handleChange()
+  - handleSubmit()
+  - RegisterPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - RegisterPage
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)
+FILE: layout.tsx
+----------------------------------------
+IMPORTS:
+  - authOptions from '@/app/api/auth/authOptions'
+  - getServerSession from 'next-auth/next'
+  - redirect from 'next/navigation'
+  - RedirectType from 'next/navigation'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - AuthLayout()
+  - AuthLayout()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - AuthLayout
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)\tests\create
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - TestForm from '../TestForm'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - CreateTestPage()
+  - CreateTestPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - CreateTestPage
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)\tests
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - redirect from 'next/navigation'
+  - getServerSession from 'next-auth'
+  - authOptions from '@/app/api/auth/authOptions'
+  - getTestsByUser from '@/lib/testService'
+  - TestsPage from './TestsPage'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - TestsManagementPage()
+  - TestsManagementPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - dynamic
+  - TestsManagementPage
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)\tests
+FILE: TestForm.tsx
+----------------------------------------
+IMPORTS:
+  - useState from 'react'
+  - useEffect from 'react'
+  - useRouter from 'next/navigation'
+  - QuestionType from '@prisma/client'
+  - TestStatus from '@prisma/client'
+  - QuestionData from '@/lib/testService'
+  - Test from '@/lib/testService'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - TestForm()
+  - handleTestDataChange()
+  - handleQuestionChange()
+  - handleOptionChange()
+  - addQuestion()
+  - removeQuestion()
+  - addOption()
+  - removeOption()
+  - handleCorrectAnswerChange()
+  - handleSubmit()
+  - handlePublish()
+  - handleDelete()
+  - TestForm()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestForm
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)\tests
+FILE: TestsPage.tsx
+----------------------------------------
+IMPORTS:
+  - useState from 'react'
+  - useEffect from 'react'
+  - Link from 'next/link'
+  - Test from '@/lib/testService'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - TestsPageProps
+
+FUNCTIONS/METHODS:
+  - TestsPage()
+  - copyShareLink()
+  - getStatusBadge()
+  - getAttemptCount()
+  - TestsPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestsPage
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)\tests\[slug]\analytics
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - notFound from 'next/navigation'
+  - redirect from 'next/navigation'
+  - getServerSession from 'next-auth'
+  - authOptions from '@/app/api/auth/authOptions'
+  - getTestAnalytics from '@/lib/testService'
+  - QuestionType from '@prisma/client'
+  - Link from 'next/link'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - PageProps
+
+FUNCTIONS/METHODS:
+  - TestAnalyticsPage()
+  - TestAnalyticsPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestAnalyticsPage
+========================================
+
+DIRECTORY: app\(pages)\(navigation)\(auth)\tests\[slug]
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - getTestBySlug from '@/lib/testService'
+  - getServerSession from 'next-auth'
+  - notFound from 'next/navigation'
+  - TestForm from '../TestForm'
+  - authOptions from '@/app/api/auth/authOptions'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - PageProps
+
+FUNCTIONS/METHODS:
+  - TestOverviewPage()
+  - TestOverviewPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestOverviewPage
+========================================
+
+DIRECTORY: app\(pages)\(navigation)
+FILE: DashboardNav.tsx
+----------------------------------------
+IMPORTS:
+  - Link from 'next/link'
+  - usePathname from 'next/navigation'
+  - useSession from 'next-auth/react'
+  - signOut from 'next-auth/react'
+  - useState from 'react'
+  - useEffect from 'react'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - RecentTest
+
+FUNCTIONS/METHODS:
+  - DashboardNav()
+  - fetchRecentTests()
+  - getStatusColor()
+  - DashboardNav()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - DashboardNav
+========================================
+
+DIRECTORY: app\(pages)\(navigation)
+FILE: layout.tsx
+----------------------------------------
+IMPORTS:
+  - DashboardNav from './DashboardNav'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - DashboardLayout()
+  - DashboardLayout()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - DashboardLayout
+========================================
+
+DIRECTORY: app\(pages)\(navigation)
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - Link from 'next/link'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - HomePage()
+  - HomePage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - HomePage
+========================================
+
+DIRECTORY: app\(pages)\attempt\[slug]
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - notFound from 'next/navigation'
+  - TestAttemptClient from './TestAttemptClient'
+  - getTestBySlug from '@/lib/testService'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - PageProps
+
+FUNCTIONS/METHODS:
+  - TestAttemptPage()
+  - TestAttemptPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestAttemptPage
+========================================
+
+DIRECTORY: app\(pages)\attempt\[slug]\results
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - notFound from 'next/navigation'
+  - getTestBySlug from '@/lib/testService'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - PageProps
+
+FUNCTIONS/METHODS:
+  - TestResultsPage()
+  - TestResultsPage()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestResultsPage
+========================================
+
+DIRECTORY: app\(pages)\attempt\[slug]
+FILE: TestAttemptClient.tsx
+----------------------------------------
+IMPORTS:
+  - useState from 'react'
+  - useEffect from 'react'
+  - useRouter from 'next/navigation'
+  - Option from '@prisma/client'
+  - Question from '@prisma/client'
+  - QuestionType from '@prisma/client'
+  - Test from '@/lib/testService'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - TestAttemptClientProps
+  - AnswerData
+
+FUNCTIONS/METHODS:
+  - TestAttemptClient()
+  - initializeAttempt()
+  - handleAnswerChange()
+  - handleSingleChoiceSelect()
+  - handleMultipleChoiceToggle()
+  - handleTextAnswerChange()
+  - goToNextQuestion()
+  - goToPreviousQuestion()
+  - goToQuestion()
+  - handleSubmit()
+  - isAnswered()
+  - calculateProgress()
+  - getAnsweredCount()
+  - TestAttemptClient()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestAttemptClient
+========================================
+
+DIRECTORY: app\(pages)
+FILE: globals.css
+----------------------------------------
+IMPORTS:
+  - * from 'tailwindcss'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: app\(pages)
+FILE: layout.tsx
+----------------------------------------
+IMPORTS:
+  - type { Metadata } from 'next'
+  - * from './globals.css'
+  - AuthSessionProvider from '@/providers/SessionProvider'
+  - Metadata (type) from 'next'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - RootLayout()
+  - RootLayout()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - metadata
+  - RootLayout
+========================================
+
+DIRECTORY: app\(pages)\test
+FILE: page.tsx
+----------------------------------------
+IMPORTS:
+  - useState from 'react'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - ApiResponse
+  - FormData
+  - Question
+  - Answer
+
+FUNCTIONS/METHODS:
+  - Home()
+  - updateResult()
+  - updateFormData()
+  - login()
+  - checkSession()
+  - register()
+  - createTest()
+  - getMyTests()
+  - getTestBySlug()
+  - createAttempt()
+  - submitAnswers()
+  - getTestResults()
+  - getUserProfile()
+  - Home()
+
+CONSTANTS:
+  - BASE_URL
+
+EXPORTS:
+  - Home
+========================================
+
+DIRECTORY: app\api\attempts
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - prisma from '@/lib/prisma'
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - POST()
+  - POST()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - POST
+========================================
+
+DIRECTORY: app\api\attempts\[attemptId]\answers
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - submitAnswers from '../../../../../lib/attemptService'
+  - AnswerData from '../../../../../lib/attemptService'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - RouteParams
+
+FUNCTIONS/METHODS:
+  - POST()
+  - POST()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - POST
+========================================
+
+DIRECTORY: app\api\auth
+FILE: authOptions.ts
+----------------------------------------
+IMPORTS:
+  - findUserByEmail from '@/lib/userService'
+  - validatePassword from '@/lib/userService'
+  - NextAuthOptions from 'next-auth'
+  - CredentialsProvider from 'next-auth/providers/credentials'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - CredentialsProvider()
+  - jwt()
+  - session()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - authOptions
+========================================
+
+DIRECTORY: app\api\auth\register
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - createUser from '../../../../lib/userService'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - POST()
+  - POST()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - POST
+========================================
+
+DIRECTORY: app\api\auth\[...nextauth]
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextAuth from 'next-auth'
+  - authOptions from '../authOptions'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - handler
+========================================
+
+DIRECTORY: app\api\tests
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - getServerSession from 'next-auth/next'
+  - getTestsByUser from '@/lib/testService'
+  - createTest from '@/lib/testService'
+  - TestData from '@/lib/testService'
+  - authOptions from '../auth/authOptions'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - GET()
+  - POST()
+  - GET()
+  - POST()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - GET
+  - POST
+========================================
+
+DIRECTORY: app\api\tests\slug\[slug]
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - getTestBySlug from '@/lib/testService'
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - RouteParams
+
+FUNCTIONS/METHODS:
+  - GET()
+  - GET()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - GET
+========================================
+
+DIRECTORY: app\api\tests\[id]\publish
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - getServerSession from 'next-auth/next'
+  - publishTest from '@/lib/testService'
+  - authOptions from '@/app/api/auth/authOptions'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - RouteParams
+
+FUNCTIONS/METHODS:
+  - POST()
+  - POST()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - POST
+========================================
+
+DIRECTORY: app\api\tests\[id]\results
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - getServerSession from 'next-auth/next'
+  - authOptions from '@/app/api/auth/authOptions'
+  - prisma from '@/lib/prisma'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - RouteParams
+
+FUNCTIONS/METHODS:
+  - GET()
+  - GET()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - GET
+========================================
+
+DIRECTORY: app\api\tests\[id]
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - getServerSession from 'next-auth/next'
+  - deleteTest from '@/lib/testService'
+  - getTestById from '@/lib/testService'
+  - TestData from '@/lib/testService'
+  - updateTest from '@/lib/testService'
+  - authOptions from '../../auth/authOptions'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - RouteParams
+
+FUNCTIONS/METHODS:
+  - GET()
+  - DELETE()
+  - PUT()
+  - GET()
+  - DELETE()
+  - PUT()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - GET
+  - DELETE
+  - PUT
+========================================
+
+DIRECTORY: app\api\user\profile
+FILE: route.ts
+----------------------------------------
+IMPORTS:
+  - NextRequest from 'next/server'
+  - NextResponse from 'next/server'
+  - getServerSession from 'next-auth/next'
+  - getUserById from '../../../../lib/userService'
+  - authOptions from '../../auth/authOptions'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - GET()
+  - GET()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - GET
+========================================
+
+DIRECTORY: lib
+FILE: attemptService.ts
+----------------------------------------
+IMPORTS:
+  - prisma from './prisma'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - AnswerData
+
+FUNCTIONS/METHODS:
+  - createAttempt()
+  - submitAnswer()
+  - submitAnswers()
+  - getAttemptById()
+  - getAttemptsByTest()
+  - createAttempt()
+  - submitAnswer()
+  - submitAnswers()
+  - getAttemptById()
+  - getAttemptsByTest()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - AnswerData
+  - createAttempt
+  - submitAnswer
+  - submitAnswers
+  - getAttemptById
+  - getAttemptsByTest
+========================================
+
+DIRECTORY: lib
+FILE: prisma.ts
+----------------------------------------
+IMPORTS:
+  - PrismaClient from '@prisma/client'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - prisma
+========================================
+
+DIRECTORY: lib
+FILE: testService.ts
+----------------------------------------
+IMPORTS:
+  - prisma from './prisma'
+  - Prisma from '@prisma/client'
+  - QuestionType from '@prisma/client'
+  - TestStatus from '@prisma/client'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - TestData
+  - QuestionData
+  - OptionData
+  - QuestionAnalytics
+  - OptionAnalytics
+  - TextAnswer
+  - TestAnalytics
+
+TYPES:
+  - TestInfo
+  - Test
+  - Attempt
+
+FUNCTIONS/METHODS:
+  - getTestsInfoByUser()
+  - getTestsByUser()
+  - getTestBySlug()
+  - getTestById()
+  - createTest()
+  - updateTest()
+  - publishTest()
+  - deleteTest()
+  - generateSlug()
+  - getTestAnalytics()
+  - createTest()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - TestData
+  - QuestionData
+  - OptionData
+  - TestInfo
+  - Test
+  - Attempt
+  - getTestsInfoByUser
+  - getTestsByUser
+  - getTestBySlug
+  - getTestById
+  - createTest
+  - updateTest
+  - publishTest
+  - deleteTest
+  - QuestionAnalytics
+  - OptionAnalytics
+  - TextAnswer
+  - TestAnalytics
+  - getTestAnalytics
+========================================
+
+DIRECTORY: lib
+FILE: userService.ts
+----------------------------------------
+IMPORTS:
+  - prisma from './prisma'
+  - hash from 'bcryptjs'
+  - compare from 'bcryptjs'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - User
+  - UserWithPassword
+
+FUNCTIONS/METHODS:
+  - createUser()
+  - findUserByEmail()
+  - validatePassword()
+  - getUserById()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - User
+  - UserWithPassword
+  - createUser
+  - findUserByEmail
+  - validatePassword
+  - getUserById
+========================================
+
+DIRECTORY: .
+FILE: next.config.ts
+----------------------------------------
+IMPORTS:
+  - type { NextConfig } from 'next'
+  - NextConfig (type) from 'next'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: .
+FILE: package-lock.json
+----------------------------------------
+IMPORTS:
+  - No imports
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: .
+FILE: package.json
+----------------------------------------
+IMPORTS:
+  - No imports
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: .
+FILE: prisma.config.ts
+----------------------------------------
+IMPORTS:
+  - defineConfig from 'prisma/config'
+  - env from 'prisma/config'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: providers
+FILE: SessionProvider.tsx
+----------------------------------------
+IMPORTS:
+  - SessionProvider from 'next-auth/react'
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - AuthSessionProvider()
+  - AuthSessionProvider()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - AuthSessionProvider
+========================================
+
+DIRECTORY: tests
+FILE: logic.test.js
+----------------------------------------
+IMPORTS:
+  - No imports
+
+CLASSES:
+  - TestService
+
+FUNCTIONS/METHODS:
+  - testSlugGeneration()
+  - testTimestamps()
+  - validateTestData()
+  - calculateScore()
+  - testSlugGeneration()
+  - testTimestamps()
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: .
+FILE: tsconfig.json
+----------------------------------------
+IMPORTS:
+  - No imports
+
+CLASSES:
+  - No classes
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+DIRECTORY: types
+FILE: next-auth.d.ts
+----------------------------------------
+IMPORTS:
+  - NextAuth from 'next-auth'
+
+CLASSES:
+  - No classes
+
+INTERFACES:
+  - Session
+  - User
+  - JWT
+
+FUNCTIONS/METHODS:
+  - No functions
+
+CONSTANTS:
+  - No constants
+
+EXPORTS:
+  - No exports
+========================================
+
+SUMMARY:
+=================================
+Total files analyzed: 42
+Total files in project: 60
+Total classes: 2
+Total functions: 156
+Total imports: 133
