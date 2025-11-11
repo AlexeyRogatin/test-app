@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum QuestionType {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  SHORT_ANSWER
+  ESSAY
+}
+
+enum TestStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String 
+  tests     Test[]
+  createdAt DateTime @default(now())
+}
+
+model Test {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  slug        String   @unique
+  author      User     @relation(fields: [authorId], references: [id])
+  authorId    String
+  questions   Question[]
+  attempts    Attempt[]
+  createdAt   DateTime @default(now())
+  status      TestStatus
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  test        Test     @relation(fields: [testId], references: [id])
+  testId      String
+  question    String
+  type        QuestionType
+  options     Option[]
+  answers     Answer[]
+  order       Int      @default(0)
+}
+
+model Option {
+  id          String   @id @default(cuid())
+  question    Question @relation(fields: [questionId], references: [id])
+  questionId  String
+  text        String
+  isCorrect   Boolean  @default(false)
+  answers     Answer[]
+}
+
+model Attempt {
+  id        String   @id @default(cuid())
+  test      Test     @relation(fields: [testId], references: [id])
+  testId    String
+  answers   Answer[]
+  createdAt DateTime @default(now())
+  submittedAt DateTime?
+}
+
+model Answer {
+  id           String   @id @default(cuid())
+  attempt      Attempt  @relation(fields: [attemptId], references: [id])
+  attemptId    String
+  question     Question @relation(fields: [questionId], references: [id])
+  questionId   String
+  textAnswer   String?
+  selectedOptions Option[] 
+}
